@@ -1,7 +1,7 @@
 Summary:       Library of functions for manipulating TIFF format image files
 Name:          libtiff
 Version:       4.4.0
-Release:       15%{?dist}
+Release:        15.2%{?dist}
 License:       libtiff
 URL:           http://www.simplesystems.org/libtiff/
 
@@ -43,6 +43,22 @@ Patch23:       libtiff-4.6.0-CVE-2024-7006.patch
 # https://gitlab.com/libtiff/libtiff/-/merge_requests/546.patch
 Patch24:       libtiff-4.4.0-CVE-2023-52356.patch
 Patch25:       libtiff-4.4.0-cve2023-52355.patch
+# CVE-2025-9165 (amazon)
+Patch26: libtiff-4.4.0-CVE-2025-9165.patch
+# CVE-2025-9900 — upstream backport
+Patch27: libtiff-4.4.0-CVE-2025-9900.patch
+# CVE-2026-4775 — upstream backport
+Patch28: libtiff-4.4.0-CVE-2026-4775.patch
+# CVE-2026-12912 — upstream backport
+Patch29: libtiff-CVE-2026-12912-adapted.patch
+# CVE-2026-12912 part 2 of 2. Rocky ships this CVE as a PAIR --
+# libtiff-4.4.0-cve-2026-12912p1of2.patch (Patch29 above, adapted) and
+# p2of2, which is upstream f9bda11bf2fc819b971517582666d56f18b1bc3f
+# "pixarlog: complete ABGR bounds check for multi-row strip decoding".
+# Part 1 only guards a single expanded row; part 2 bounds nsamples so a
+# multi-row strip decode cannot write past occ. Without it the heap
+# overflow is still reachable.
+Patch30: libtiff-CVE-2026-12912-p2of2.patch
 
 BuildRequires: gcc, gcc-c++
 BuildRequires: zlib-devel libjpeg-devel jbigkit-devel libzstd-devel libwebp-devel
@@ -201,6 +217,14 @@ find html -name 'Makefile*' | xargs rm
 %{_mandir}/man1/*
 
 %changelog
+* Wed Sep 09 2026 Jason Rodriguez <jrodriguez@ciq.com> - 4.4.0-15.2
+- Fix CVE-2025-9900
+- Fix CVE-2026-4775
+- Fix CVE-2026-12912
+
+* Mon Mar 23 2026 Max Spevack <max@ciq.com> - 4.4.0-15.1
+- Fix CVE-2025-9165
+
 * Mon May 05 2025 Michal Hlavinka <mhlavink@redhat.com> - 4.4.0-15
 - backport documentation change for CVE-2023-52355 (RHEL-17328)
 
