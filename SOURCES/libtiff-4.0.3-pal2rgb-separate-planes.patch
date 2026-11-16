@@ -1,0 +1,28 @@
+pal2rgb: allow separate-plane output again (CVE-2017-17095 follow-up)
+
+The CVE-2017-17095 fix (upstream 9171da59, Patch2005) rejects the conversion
+unless TIFFScanlineSize(out) is at least 3x TIFFScanlineSize(in). That holds
+for contiguous RGB output, but with -p separate each R, G and B plane is
+written as its own imagewidth-byte scanline, so the output scanline size
+equals the (8-bit palette) input scanline size and every separate-plane
+conversion failed with "Could not determine correct image size for output".
+Require the 3x ratio only for contiguous output; for separate output require
+the output scanline to hold the imagewidth (== input scanline) bytes written
+per plane, which keeps the overflow guard. Upstream libtiff has the same
+check (tools/pal2rgb.c) and the same regression.
+Reported by Damenbot on centos/cbr/src/libtiff !12.
+
+diff --git a/tools/pal2rgb.c b/tools/pal2rgb.c
+index 08648f5..73177b9 100644
+--- a/tools/pal2rgb.c
++++ b/tools/pal2rgb.c
+@@ -183,7 +183,8 @@ main(int argc, char* argv[])
+ 	  register uint32 x;
+ 	  tmsize_t tss_in = TIFFScanlineSize(in);
+ 	  tmsize_t tss_out = TIFFScanlineSize(out);
+-	  if (tss_out / tss_in < 3) {
++	  if ((config == PLANARCONFIG_CONTIG && tss_out / tss_in < 3) ||
++	      (config == PLANARCONFIG_SEPARATE && tss_out < tss_in)) {
+ 		/*
+ 		 * BUG 2750: The following code does not know about chroma
+ 		 * subsampling of JPEG data. It assumes that the output buffer is 3x

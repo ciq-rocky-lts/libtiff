@@ -1,7 +1,7 @@
 Summary: Library of functions for manipulating TIFF format image files
 Name: libtiff
 Version: 4.0.3
-Release: 39%{?dist}
+Release: 39.1%{?dist}
 
 License: libtiff
 Group: System Environment/Libraries
@@ -82,6 +82,32 @@ Patch2000: CVE-2025-9900.patch
 # Upstream fix: https://gitlab.com/libtiff/libtiff/-/commit/e8de4dc1f923576dce9d625caeebd93f9db697e1
 # Reference: https://gitlab.com/libtiff/libtiff/-/issues/715
 Patch2001: CVE-2025-8177.patch
+# CVE-2023-52356 - adapted from Rocky Linux: https://git.rockylinux.org/staging/rpms/libtiff/-/raw/a3b4699d68e4f93830ad3acd7e158298f5ba4da1/SOURCES/libtiff-4.4.0-CVE-2023-52356.patch (same added lines; applied to 4.0.3's TIFFReadRGBAStrip()/TIFFReadRGBATile(); 4.0.3 predates the *Ext variants; regenerated to apply without fuzz)
+Patch2002: libtiff-4.0.3-CVE-2023-52356.patch
+# CVE-2026-4775, CVE-2026-12912 - adapted from Rocky Linux: https://git.rockylinux.org/staging/rpms/libtiff/-/raw/a3b4699d68e4f93830ad3acd7e158298f5ba4da1/SOURCES/libtiff-4.6.0-CVE-2026-4775.patch (same four declarations and added lines; the removed lines differ only in 4.0.3 spelling: int32 vs int32_t)
+Patch2003: libtiff-4.0.3-CVE-2026-4775.patch
+# CVE-2026-12912, CVE-2026-4775 - adapted from Rocky Linux: https://git.rockylinux.org/staging/rpms/libtiff/-/raw/a3b4699d68e4f93830ad3acd7e158298f5ba4da1/SOURCES/libtiff-4.4.0-cve-2026-12912p1of2.patch (context lines adapted to the target tree)
+Patch2004: libtiff-4.0.3-CVE-2026-12912.patch
+# CVE-2017-17095 - verbatim from gitlab.com: https://gitlab.com/libtiff/libtiff/commit/9171da596c88e6a2dadcab4a3a89dddd6e1b4655.patch
+Patch2005: libtiff-4.0.3-CVE-2017-17095.patch
+# CVE-2020-35521, CVE-2020-35522 - adapted from Rocky Linux: https://git.rockylinux.org/staging/rpms/libtiff/-/raw/94430712d7b5e7e86ad631d061ae5a9572a0b756/SOURCES/0017-CVE-2020-35521-CVE-2020-35522-enforce-configurable-m.patch (same added/removed lines; regenerated against 4.0.3 to apply without fuzz)
+Patch2006: fix-CVE-2020-35521-CVE-2020-35522.patch
+# CVE-2022-0562, CVE-2022-0865, CVE-2022-0924, CVE-2022-1355 - verbatim from Rocky Linux: https://git.rockylinux.org/staging/rpms/libtiff/-/raw/94430712d7b5e7e86ad631d061ae5a9572a0b756/SOURCES/0022-CVE-2022-0562-TIFFReadDirectory-avoid-calling-memcpy.patch
+Patch2007: libtiff-4.0.3-CVE-2022-0562.patch
+# CVE-2022-0865, CVE-2022-0562, CVE-2022-0924, CVE-2022-1355 - verbatim from Rocky Linux: https://git.rockylinux.org/staging/rpms/libtiff/-/raw/94430712d7b5e7e86ad631d061ae5a9572a0b756/SOURCES/0024-CVE-2022-0865-tif_jbig.c-fix-crash-when-reading-a-fi.patch
+Patch2008: libtiff-4.0.3-CVE-2022-0865.patch
+# CVE-2022-0924, CVE-2022-0562, CVE-2022-0865, CVE-2022-1355 - verbatim from Rocky Linux: https://git.rockylinux.org/staging/rpms/libtiff/-/raw/94430712d7b5e7e86ad631d061ae5a9572a0b756/SOURCES/0026-CVE-2022-0924-fix-heap-buffer-overflow-in-tiffcp-278.patch
+Patch2009: libtiff-4.0.3-CVE-2022-0924.patch
+# CVE-2022-1355, CVE-2022-0562, CVE-2022-0865, CVE-2022-0924 - verbatim from Rocky Linux: https://git.rockylinux.org/staging/rpms/libtiff/-/raw/94430712d7b5e7e86ad631d061ae5a9572a0b756/SOURCES/0029-CVE-2022-1355-tiffcp-avoid-buffer-overflow-in-mode-s.patch
+Patch2010: libtiff-4.0.3-CVE-2022-1355.patch
+# CVE-2023-0801, CVE-2023-0800, CVE-2023-0802, CVE-2023-52356, CVE-2023-25433 - verbatim from Rocky Linux: https://git.rockylinux.org/staging/rpms/libtiff/-/raw/94430712d7b5e7e86ad631d061ae5a9572a0b756/SOURCES/0038-CVE-2023-0800-CVE-2023-0801-CVE-2023-0802-CVE-2023-0.patch
+Patch2011: libtiff-4.0.3-CVE-2023-0801.patch
+# CVE-2023-25433, CVE-2023-52356, CVE-2023-0801, CVE-2023-0800, CVE-2023-0802 - verbatim from Rocky Linux: https://git.rockylinux.org/staging/rpms/libtiff/-/raw/94430712d7b5e7e86ad631d061ae5a9572a0b756/SOURCES/0041-CVE-2023-25433-Merge-branch-tiffcrop_correctly_updat.patch
+Patch2012: libtiff-4.0.3-CVE-2023-25433.patch
+# CVE-2026-12912 - verbatim from Rocky Linux: https://git.rockylinux.org/staging/rpms/libtiff/-/raw/94430712d7b5e7e86ad631d061ae5a9572a0b756/SOURCES/libtiff-4.4.0-cve-2026-12912p2of2.patch
+Patch2013: libtiff-4.0.3-CVE-2026-12912-2.patch
+# CIQ: CVE-2017-17095 follow-up: let pal2rgb -p separate work again (the 3x size check only applies to contiguous output)
+Patch2014: libtiff-4.0.3-pal2rgb-separate-planes.patch
 
 BuildRequires: zlib-devel libjpeg-devel jbigkit-devel
 BuildRequires: libtool automake autoconf pkgconfig
@@ -235,6 +261,21 @@ find html -name 'Makefile*' | xargs rm
 %{_mandir}/man1/*
 
 %changelog
+* Fri Sep 04 2026 Jason Rodriguez <jrodriguez@ciq.com> - 4.0.3-39.1
+- Fix CVE-2023-52356
+- Fix CVE-2026-4775
+- Fix CVE-2026-12912
+- Fix CVE-2017-17095
+- Fix CVE-2020-35521
+- Fix CVE-2020-35522
+- Fix CVE-2022-0562
+- Fix CVE-2022-0865
+- Fix CVE-2022-0924
+- Fix CVE-2022-1355
+- Fix CVE-2023-0801
+- Fix CVE-2023-25433, CVE-2023-0800, CVE-2023-0802
+- pal2rgb: keep -p separate working with the CVE-2017-17095 size check
+
 * Mon Feb 23 2026 Andrew Jorgensen <ajorgens@ciq.com> - 4.0.3-39
 - Fix CVE-2025-8177
 
