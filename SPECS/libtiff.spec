@@ -1,7 +1,7 @@
 Summary:       Library of functions for manipulating TIFF format image files
 Name:          libtiff
 Version:       4.0.9
-Release:       35.2%{?dist}
+Release:       35.3%{?dist}
 License:       libtiff
 Group:         System Environment/Libraries
 URL:           http://www.simplesystems.org/libtiff/
@@ -74,6 +74,15 @@ Patch48: libtiff-4.0.9-CVE-2026-4775.patch
 Patch49: libtiff-4.0.9-CVE-2026-12912.patch
 Patch50: libtiff-4.0.9-CVE-2026-12912-2.patch
 Patch51: libtiff-4.0.9-CVE-2026-12912-3.patch
+# CVE-2026-52490
+Patch52: libtiff-4.0.9-CVE-2026-52490.patch
+# CVE-2023-52355 - adapted from gitlab.com: https://gitlab.com/libtiff/libtiff/-/commit/335947359ce2dd3862cd9f7c49f92eba065dfed4.patch
+# (upstream documentation of the TIFFOpenOptionsSetMaxSingleMemAlloc()/TIFFOpenExt() out-of-memory
+# mitigation, backported by the Red Hat errata for CVE-2023-52355, RHEL-17328; retargeted from the
+# upstream doc/functions rst files to this baseline's man/*.3tiff pages, man/Makefile.am and
+# html/libtiff.html; the html/man/Makefile.am docfiles entries for the new pages are omitted because
+# the listed .3tiff.html files cannot be generated or built on this el8-lineage spec)
+Patch53: libtiff-4.0.9-CVE-2023-52355.patch
 
 BuildRequires: gcc, gcc-c++
 BuildRequires: zlib-devel libjpeg-devel jbigkit-devel
@@ -227,6 +236,10 @@ find html -name 'Makefile*' | xargs rm
 %{_mandir}/man1/*
 
 %changelog
+* Mon Nov 16 2026 pmp <packager@ciq.com> - 4.0.9-35.3
+- Fix CVE-2026-52490
+- Fix CVE-2023-52355
+
 * Thu Sep 03 2026 Jason Rodriguez <jrodriguez@ciq.com> - 4.0.9-35.2
 - Fix CVE-2026-12912
 
