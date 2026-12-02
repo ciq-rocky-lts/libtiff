@@ -1,7 +1,7 @@
 Summary:       Library of functions for manipulating TIFF format image files
 Name:          libtiff
 Version:       4.4.0
-Release:        15.2%{?dist}
+Release:        15.3%{?dist}
 License:       libtiff
 URL:           http://www.simplesystems.org/libtiff/
 
@@ -59,6 +59,8 @@ Patch29: libtiff-CVE-2026-12912-adapted.patch
 # multi-row strip decode cannot write past occ. Without it the heap
 # overflow is still reachable.
 Patch30: libtiff-CVE-2026-12912-p2of2.patch
+# CVE-2025-8176
+Patch31: libtiff-4.4.0-CVE-2025-8176.patch
 
 BuildRequires: gcc, gcc-c++
 BuildRequires: zlib-devel libjpeg-devel jbigkit-devel libzstd-devel libwebp-devel
@@ -217,6 +219,9 @@ find html -name 'Makefile*' | xargs rm
 %{_mandir}/man1/*
 
 %changelog
+* Thu Nov 19 2026 pmp <packager@ciq.com> - 4.4.0-15.3
+- Fix CVE-2025-8176
+
 * Wed Sep 09 2026 Jason Rodriguez <jrodriguez@ciq.com> - 4.4.0-15.2
 - Fix CVE-2025-9900
 - Fix CVE-2026-4775
