@@ -1,7 +1,7 @@
 Summary:       Library of functions for manipulating TIFF format image files
 Name:          libtiff
 Version:       4.4.0
-Release:       13.1%{?dist}
+Release:       13.2%{?dist}
 License:       libtiff
 URL:           http://www.simplesystems.org/libtiff/
 
@@ -43,6 +43,26 @@ Patch23:       libtiff-4.6.0-CVE-2024-7006.patch
 Patch24: libtiff-4.4.0-CVE-2023-52356.patch
 # CVE-2026-4775 — upstream backport
 Patch25: libtiff-4.4.0-CVE-2026-4775.patch
+# CVE-2024-13978 - adapted from gitlab.com: https://gitlab.com/libtiff/libtiff/-/commit/2ebfffb0e8836bfb1cd7d85c059cd285c59761a4.patch (relative to the source it omits 6 changed lines)
+Patch26: libtiff-4.4.0-CVE-2024-13978.patch
+# CVE-2025-8961 - Amazon Linux (Q_patcher) backport of upstream 0ac97aa7 (see the patch header): https://gitlab.com/libtiff/libtiff/-/commit/0ac97aa7a5bffddd88f7cdbe517264e9db3f5bd5.patch
+Patch27: libtiff-4.4.0-CVE-2025-8961.patch
+# CVE-2025-9165 - Amazon Linux (Q_patcher) backport of upstream ed141286 (see the patch header): https://gitlab.com/libtiff/libtiff/-/commit/ed141286a37f6e5ddafb5069347ff5d587e7a4e0.patch
+Patch28: libtiff-4.4.0-CVE-2025-9165.patch
+# CVE-2025-61144 - Amazon Linux (Q_patcher) backport of upstream 88cf9dbb (see the patch header): https://gitlab.com/libtiff/libtiff/-/commit/88cf9dbb48f6e172629795ecffae35d5052f68aa.patch
+Patch29: libtiff-4.4.0-CVE-2025-61144.patch
+# CVE-2026-12912 - verbatim from Rocky Linux: https://git.rockylinux.org/staging/rpms/libtiff/-/raw/a3b4699d68e4f93830ad3acd7e158298f5ba4da1/SOURCES/libtiff-4.4.0-cve-2026-12912p1of2.patch
+Patch30: libtiff-4.4.0-cve-2026-12912p1of2.patch
+# CVE-2026-12912 - verbatim from Rocky Linux: https://git.rockylinux.org/staging/rpms/libtiff/-/raw/a3b4699d68e4f93830ad3acd7e158298f5ba4da1/SOURCES/libtiff-4.4.0-cve-2026-12912p2of2.patch
+Patch31: libtiff-4.4.0-cve-2026-12912p2of2.patch
+# CVE-2023-1916 - adapted from gitlab.com: https://gitlab.com/libtiff/libtiff/-/commit/a20298c4785c369469510613dfbc5bf230164fed.patch (relative to the source it omits 6 changed lines)
+Patch32: libtiff-4.4.0-CVE-2023-1916.patch
+# CVE-2023-6277 - adapted from gitlab.com: https://gitlab.com/libtiff/libtiff/-/commit/5320c9d89c054fa805d037d84c57da874470b01a.patch (relative to the source it omits 15 changed lines)
+Patch33: libtiff-4.4.0-CVE-2023-6277.patch
+# CVE-2023-52355 - adapted from gitlab.com: https://gitlab.com/libtiff/libtiff/-/commit/16ab4a205cfc938c32686e8d697d048fabf97ed4.patch (relative to the source it omits `- limit in byte that ``libtiff`` internal memory allocation functions`; `+ limit in bytes that ``libtiff`` internal memory allocation functions`)
+Patch34: libtiff-4.4.0-CVE-2023-52355.patch
+# CVE-2026-12912 - third commit of the upstream fix chain (90601d9a), not carried by Rocky's two patches: https://gitlab.com/libtiff/libtiff/-/commit/90601d9a23382d98f3695ec14441145c37a77574.patch
+Patch35: libtiff-4.4.0-CVE-2026-12912-3.patch
 
 BuildRequires: gcc, gcc-c++
 BuildRequires: zlib-devel libjpeg-devel jbigkit-devel libzstd-devel libwebp-devel
@@ -104,6 +124,12 @@ autoheader
 %build
 export CFLAGS="%{optflags} -fno-strict-aliasing"
 %configure --enable-ld-version-script
+
+# have to regenerate missing/patched htmldoc before calling make
+pushd html/man
+make htmldoc
+popd
+
 %make_build
 
 %install
@@ -195,6 +221,16 @@ find html -name 'Makefile*' | xargs rm
 %{_mandir}/man1/*
 
 %changelog
+* Wed Oct 28 2026 Jason Rodriguez <jrodriguez@ciq.com> - 4.4.0-13.2
+- Fix CVE-2024-13978
+- Fix CVE-2025-8961
+- Fix CVE-2025-9165
+- Fix CVE-2025-61144
+- Fix CVE-2026-12912
+- Fix CVE-2023-1916
+- Fix CVE-2023-6277
+- Fix CVE-2023-52355
+
 * Thu Aug 13 2026 Jason Rodriguez <jrodriguez@ciq.com> - 4.4.0-13.1
 - Fix CVE-2023-52356
 - Fix CVE-2026-4775
